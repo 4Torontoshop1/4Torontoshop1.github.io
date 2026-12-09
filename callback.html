@@ -1,0 +1,23 @@
+<!doctype html>
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Authorization complete</title>
+<style>body{font-family:system-ui,sans-serif;margin:2rem;line-height:1.5}code{display:block;overflow-wrap:anywhere;background:#eee;padding:1rem;border-radius:.5rem}</style>
+</head>
+<body>
+<main>
+<h1>Authorization complete</h1>
+<p>Copy the one-time code below and paste it back to Inspire promptly. Do not share it with anyone else. This page sends nothing anywhere; it only reads the code from this page's own address.</p>
+<code id="code">No code found in this address.</code>
+<p><button id="copy" type="button">Copy code</button></p>
+</main>
+<script>
+const code = new URLSearchParams(location.search).get('code');
+if (code) document.getElementById('code').textContent = code;
+document.getElementById('copy').addEventListener('click', async () => {
+  if (code) await navigator.clipboard.writeText(code);
+});
+</script>
+</body>
+</html>
